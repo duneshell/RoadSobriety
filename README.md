@@ -1,5 +1,7 @@
 # RoadSobriety
 
+https://duneshell.github.io/RoadSobriety/
+
 Free, open-source settings tool for magnetic-switch keyboards whose official
 web configurator is no longer available. Independent project, not affiliated
 with any keyboard manufacturer. Written from scratch. Free software under
