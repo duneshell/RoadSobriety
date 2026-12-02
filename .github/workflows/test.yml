@@ -1,0 +1,15 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Protocol tests
+        run: node tests/run.cjs
+      - name: Helper tests
+        run: python3 tests/test_helper.py
+      - name: Page is built from src
+        run: python3 build.py && git diff --exit-code roadsobriety.html
