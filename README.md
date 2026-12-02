@@ -12,7 +12,7 @@ No installation, no account, no internet connection, no dependencies.
 **Windows, macOS, ChromeOS**
 
 1. Plug the keyboard in with its USB cable.
-2. Open the hosted page, or download this project and open
+2. Open the hosted page (https://duneshell.github.io/RoadSobriety/), or download this project and open
    `roadsobriety.html`, in Chrome or Edge.
 3. Press **Connect keyboard**, pick the keyboard in the list, press Connect.
 
