@@ -2,10 +2,11 @@
 
 https://duneshell.github.io/RoadSobriety/
 
-Free, open-source settings tool for magnetic-switch keyboards whose official
-web configurator is no longer available. Independent project, not affiliated
-with any keyboard manufacturer. Written from scratch. Free software under
-the GNU General Public License, version 3 or later.
+Free, open-source settings tool for DrunkDeer magnetic-switch keyboards
+(A75, G65, G60, G75, X60 and related models; see the list below), whose
+official web configurator is no longer available. Independent project, not
+affiliated with, endorsed by or sponsored by DrunkDeer. Written from scratch.
+Free software under the GNU General Public License, version 3 or later.
 
 No installation, no account, no internet connection, no dependencies.
 
@@ -151,4 +152,11 @@ license with its source available. There is no warranty.
 ## Related projects
 
 Other community tools for these keyboards exist and may suit you better.
-Searching GitHub for your keyboard's brand and model will find them.
+Searching GitHub for "DrunkDeer" will find them.
+
+## Trademarks
+
+DrunkDeer and the model names used here are trademarks of their respective
+owners. They are used only to say which keyboards this program works with.
+RoadSobriety is not affiliated with, endorsed by or sponsored by them, and
+uses none of their logos or product images.
