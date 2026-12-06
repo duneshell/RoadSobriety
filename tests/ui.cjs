@@ -91,13 +91,33 @@ async function press(c, u, sel, okText) {
   if (cls !== 'ok' || !msg.includes(okText)) fail(`${sel}: expected "${okText}", got ${cls} "${msg}"`);
 }
 
-async function scenario(c, u, name) {
+async function scenario(c, u, name, packets) {
   await waitFor(c, `!document.getElementById('app').hidden||document.getElementById('msg').className==='err'`, 'connect ' + name);
   const status = await u.text('#status');
   if (!status.includes(name)) fail(`status shows "${status}" for ${name}`);
   if (await c.js(`document.getElementById('app').hidden`)) {
     throw Error('settings hidden after connecting: ' + await u.text('#msg'));
   }
+
+  // Send to keyboard sends only what changed: turbo alone is one small command, nothing else.
+  let mark = packets().length;
+  await u.check('#turbo', true);
+  await press(c, u, '#sendKeys', 'Key settings sent');
+  const turboOnly = packets().slice(mark);
+  if (turboOnly.length !== 1 || !turboOnly[0].startsWith('b5')) {
+    fail(`${name}: turbo alone sent ${turboOnly.length} packets (${turboOnly.map(h => h.slice(0, 4))})`);
+  }
+  mark = packets().length;
+  await press(c, u, '#sendKeys', 'Nothing changed');
+  if (packets().length !== mark) fail(`${name}: nothing changed, but packets were sent`);
+  mark = packets().length;
+  await press(c, u, '#sendKeysAll', 'Key settings sent');
+  const all = packets().slice(mark);
+  for (const kind of ['01', '04', '05']) {
+    if (!all.some(h => h.startsWith('b6' + kind) || h.startsWith('fd' + kind))) fail(`${name}: Send all missed table ${kind}`);
+  }
+  if (!all.some(h => h.startsWith('b5'))) fail(`${name}: Send all missed turbo/rapid`);
+  await u.check('#turbo', false);
 
   // Keys: change actuation and rapid trigger for some keys, then all keys.
   await u.key(3); await u.key(4);
@@ -194,7 +214,9 @@ async function scenario(c, u, name) {
     const helper = await startHelper(fake, log), c = await startChrome(), u = ui(c);
     try {
       await c.send('Page.navigate', { url: helper.url });
-      await scenario(c, u, name);
+      const packets = () => fs.readFileSync(log, 'utf8').split('\n').filter(l => l.startsWith('>'))
+        .map(l => l.split(' ').pop()).filter(h => !/^(b603|fd03)/.test(h));
+      await scenario(c, u, name, packets);
       const msg = await u.text('#msg');
       if (/Something went wrong/.test(msg)) fail(key + ': ' + msg);
       for (const p of c.problems) fail(key + ': page error ' + p);
@@ -205,6 +227,8 @@ async function scenario(c, u, name) {
     const sent = fs.readFileSync(log, 'utf8').split('\n').filter(l => l.startsWith('>')).map(l => l.split(' ').pop())
       .filter(h => !/^(b603|fd03)/.test(h));
     got[key] = [sent.length, crypto.createHash('sha256').update(sent.join('\n')).digest('hex')];
+    const keep = process.argv.find(a => a.startsWith('--keep-logs='));
+    if (keep) fs.copyFileSync(log, path.join(keep.slice(12), fake.replace(/,/g, '_') + '.txt'));
     fs.rmSync(log, { force: true }); fs.rmSync(c.dir, { recursive: true, force: true });
     console.log('ui:', key, sent.length, 'packets');
   }

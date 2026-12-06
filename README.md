@@ -66,10 +66,14 @@ If you own one, please try it and report back (see below).
 - **If a setting goes wrong,** most models restore their factory settings
   when you hold Fn2 (the Menu key) + Esc for 5 seconds. The backlight blinks
   red when it is done.
+- **Opening the page and connecting never change anything** on the keyboard;
+  only the Send buttons do.
 - **Most of these keyboards cannot report their current settings.** The page
-  remembers what you last sent, and each Send button replaces the whole table
-  for that section. The first Send therefore overwrites what was on the
-  keyboard. Save a settings file as a backup.
+  remembers what you last sent from that browser. In the Keys tab, **Send to
+  keyboard** sends only what you changed, so turning on turbo mode leaves your
+  actuation points alone; **Send all key settings** writes every value on the
+  tab. The Lighting and Remap Send buttons write their whole tab. Save a
+  settings file as a backup.
 - **On older models, key pairs are stored together with the key remapping,**
   so sending either one sends both.
 - **Firmware updates are deliberately not included.** A failed update can

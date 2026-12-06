@@ -5,6 +5,12 @@ by pushing a tag such as `v1.0.0`; the release notes are that version's section 
 
 ## [Unreleased]
 
+### Changed
+- Keys tab: **Send to keyboard** now sends only what changed since the keyboard's settings were last
+  read or sent. Turning on turbo mode, for example, no longer rewrites every key's actuation point.
+  The new **Send all key settings** button writes everything, as Send did before. Loading a settings
+  file still applies it in full on the next Send.
+
 ## [1.1.0] - 2026-12-06
 
 ### Fixed

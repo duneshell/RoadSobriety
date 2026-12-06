@@ -9,7 +9,7 @@ the terms of the GNU General Public License as published by the Free Software
 Foundation, either version 3 of the License, or (at your option) any later
 version. It comes with ABSOLUTELY NO WARRANTY. See the LICENSE file.
 -->
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lEoSepjI+OmFcVUEq6nVGiV9mIWl4XU3+/6Bn0ZcsfQ='; style-src 'sha256-hB4Kb3katFTkOP0PfFsmNa0l8OmX3IPCSTEl51H3P+E='; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cLOwK5ykk/VhJ4fj9sk1VYhX2k1SxNEezQrBBBV3nDw='; style-src 'sha256-hB4Kb3katFTkOP0PfFsmNa0l8OmX3IPCSTEl51H3P+E='; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RoadSobriety - keyboard settings</title>
 <style>
@@ -144,9 +144,12 @@ input[type=color] {
     </div>
   </div>
   <div class="row">
-    <button class="go" id="sendKeys">Send to keyboard</button><button id="defaults">Reset these to defaults</button>
+    <button class="go" id="sendKeys">Send to keyboard</button><button id="sendKeysAll">Send all key settings</button>
+    <button id="defaults">Reset these to defaults</button>
     <button id="read">Read current settings from keyboard</button>
   </div>
+  <div class="mut">Send to keyboard sends only what you changed here, so turning on turbo mode leaves your
+    actuation points alone. Send all key settings writes every value on this tab.</div>
 </div>
 
 <div class="card" data-tab="Lighting">
@@ -625,6 +628,7 @@ let selected = new Set(); // key indexes the user has clicked
 let tab = "Keys";
 let busy = false;         // a keyboard exchange is running; buttons wait
 let slotCount = 1;
+let keysOnBoard = null;   // Keys tab values the keyboard is known to have (read or sent); null: unknown
 
 // Fill a <select> with items: plain values, or [value, label] pairs, after an optional empty first entry.
 function setOptions(id, items, first) {
@@ -881,9 +885,9 @@ async function run(what, exchange) {
   liveOn = false;
   try {
     await liveTask;
-    await exchange();
+    const note = await exchange();
     storeProfile();
-    say(what.endsWith(".") ? what : what + " sent to the keyboard.", true);
+    say(note || (what.endsWith(".") ? what : what + " sent to the keyboard."), true);
   } catch (e) {
     const lost = /fetch|NetworkError|NotAllowed|disconnected|write the report/i.test(e.message);
     say(lost ? "Lost the connection to the keyboard. " + (TOKEN
@@ -891,6 +895,37 @@ async function run(what, exchange) {
       : "Check the cable, then press Connect keyboard again.") : e.message, false);
   }
   busy = false;
+}
+
+// The Keys tab in parts that go to the keyboard separately.
+function keysState() {
+  return {
+    ap: tableValues("ap"), down: tableValues("down"), up: tableValues("up"),
+    pairs: {lw: profile.lw, rdtOn: profile.rdtOn, pairs: profile.pairs, rdtPairs: profile.rdtPairs},
+    match: profile.match,
+    common: {turbo: profile.turbo, rapid: profile.rapid},
+  };
+}
+const copy = x => JSON.parse(JSON.stringify(x));
+const rememberKeys = () => keysOnBoard = copy(keysState());
+
+// Send the Keys tab: only the parts that differ from what the keyboard has, or everything.
+async function sendKeys(all) {
+  const now = keysState(), before = all ? null : keysOnBoard;
+  const changed = part => !before || JSON.stringify(now[part]) !== JSON.stringify(before[part]);
+  let sent = false;
+  for (const [table, kind] of [["ap", 1], ["down", 4], ["up", 5]]) {
+    if (changed(table)) { await board.table(kind, now[table]); sent = true; }
+  }
+  if (changed("pairs") && await sendPairs()) sent = true;
+  if (board.canMatch && changed("match")) { await board.matchMode(profile.match); sent = true; }
+  // turbo, rapid trigger, and the pair and tuning switches travel together in one small command
+  if (changed("common") || changed("pairs") || changed("match")) {
+    await board.common(profile.turbo, profile.rapid);
+    sent = true;
+  }
+  rememberKeys();
+  return sent ? "" : "Nothing changed since the last send. Use Send all key settings to write everything.";
 }
 
 // Pairs go out when they exist, existed before, or (older models) with every remap send.
@@ -913,6 +948,7 @@ async function pull() {
     const pairs = await board.readPairs();
     if (pairs.lw) profile.pairs = pairs.lw;
     if (pairs.rdt) profile.rdtPairs = pairs.rdt;
+    rememberKeys();
   }
   draw();
   sync();
@@ -951,6 +987,8 @@ async function connect() {
 
     selected = new Set();
     buildControls();
+    // older models cannot report their settings: assume what this browser last sent is on the keyboard
+    rememberKeys();
     if (board.canSlots) showSlots(await board.slotCount());
     if (board.canPull) await pull();
     $("app").hidden = false;
@@ -1009,14 +1047,8 @@ $("rdtPair").onclick = addPair("rdtPairs");
 $("unpair").onclick = () => { profile.pairs = []; sync(); };
 $("rdtUnpair").onclick = () => { profile.rdtPairs = []; sync(); };
 
-$("sendKeys").onclick = () => run("Key settings", async () => {
-  await board.table(1, tableValues("ap"));
-  await board.table(4, tableValues("down"));
-  await board.table(5, tableValues("up"));
-  await sendPairs();
-  if (board.canMatch) await board.matchMode(profile.match);
-  await board.common(profile.turbo, profile.rapid);
-});
+$("sendKeys").onclick = () => run("Key settings", () => sendKeys(false));
+$("sendKeysAll").onclick = () => run("Key settings", () => sendKeys(true));
 
 $("slot").onchange = e => run("Settings read from keyboard slot " + (+e.target.value + 1) + ".", async () => {
   await board.useSlot(+e.target.value, +$("slots").value);
@@ -1065,6 +1097,7 @@ $("target").onchange = e => {
 $("resetMap").onclick = () => { profile.remap = [{}, {}, {}]; draw(); };
 $("sendMap").onclick = () => run("Key remapping", async () => {
   if (board.mode === "new" || !await sendPairs(true)) await board.remap(profile.remap);
+  else if (keysOnBoard) keysOnBoard.pairs = copy(keysState().pairs);  // pairs went out with the remap
   if (board.canKnob) await board.knob(profile.knob);
 });
 
@@ -1101,6 +1134,7 @@ $("load").onchange = async e => {
     const saved = JSON.parse(await file.text());
     if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw 0;
     profile = cleanProfile(saved, blankProfile());
+    keysOnBoard = null;  // a loaded file is applied in full on the next Send
     storeProfile();
     draw();
     sync();
