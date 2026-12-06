@@ -3,6 +3,8 @@
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/). Releases are published
 by pushing a tag such as `v1.0.0`; the release notes are that version's section below.
 
+## [Unreleased]
+
 ## [1.1.0] - 2026-12-06
 
 ### Fixed
