@@ -5,6 +5,8 @@ by pushing a tag such as `v1.0.0`; the release notes are that version's section 
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-06
+
 ### Changed
 - Keys tab: **Send to keyboard** now sends only what changed since the keyboard's settings were last
   read or sent. Turning on turbo mode, for example, no longer rewrites every key's actuation point.
