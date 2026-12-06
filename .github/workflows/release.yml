@@ -1,0 +1,33 @@
+name: release
+# Push a tag like v1.0.0 to publish a release: every test runs first, then the page, the helper and
+# their SHA-256 checksums are attached, with that version's section of CHANGELOG.md as the notes.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38  # v6.5.0
+        with:
+          node-version: 22
+      - name: Test
+        run: |
+          python3 build.py && git diff --exit-code roadsobriety.html
+          python3 tests/lint.py
+          node tests/run.cjs
+          python3 tests/test_helper.py
+          node tests/ui.cjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          awk -v v="$version" '$0 ~ "^## \\[?"v"\\]?" {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then echo "CHANGELOG.md has no section for $version"; exit 1; fi
+          sha256sum roadsobriety.html roadsobriety.py > SHA256SUMS
+          gh release create "$TAG" roadsobriety.html roadsobriety.py SHA256SUMS --title "$TAG" --notes-file notes.md

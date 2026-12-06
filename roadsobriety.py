@@ -10,7 +10,7 @@
 """RoadSobriety Linux helper. Lets roadsobriety.html talk to a supported keyboard
 without a udev rule: run it with sudo, it opens the page in your browser.
 Python standard library only. Access ends when you close this program."""
-import glob, hmac, os, pwd, secrets, select, subprocess, sys, threading, time
+import atexit, glob, hmac, os, pwd, secrets, select, subprocess, sys, tempfile, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -32,6 +32,9 @@ class Fake:
             r[:9] = bytes([0xA0, 2, 0, 0] + self.ident)
         if b[0] == 0xB6 and b[1] == 3:
             self.q += [bytes([0xB7, 0, 0, c]).ljust(63, b"\0") for c in range(3)] if b[2] else []
+            return
+        if b[0] == 0xFD and b[1] == 3:  # key travel on newer models: five chunks, the last one short
+            self.q += [bytes([0xFD, 6, c]).ljust(63, b"\0") for c in range(5)] if b[2] else []
             return
         if b[0] == 0xFD and b[1] == 7:
             sub = {1: 8, 3: 10, 4: 11}.get(b[2], 8)
@@ -145,13 +148,19 @@ def drop_privileges():
         os.setgroups([])
     os.setgid(gid)
     os.setuid(uid)
-    os.environ["XDG_RUNTIME_DIR"] = "/run/user/%d" % uid
-    os.environ["DBUS_SESSION_BUS_ADDRESS"] = "unix:path=/run/user/%d/bus" % uid
+    runtime = "/run/user/%d" % uid
+    if os.path.isdir(runtime):  # not every system has one (e.g. without systemd or elogind)
+        os.environ["XDG_RUNTIME_DIR"] = runtime
+        os.environ["DBUS_SESSION_BUS_ADDRESS"] = "unix:path=%s/bus" % runtime
+    else:
+        os.environ.pop("XDG_RUNTIME_DIR", None)
+        os.environ.pop("DBUS_SESSION_BUS_ADDRESS", None)
     return {uid, 0}
 
 
 def peer_uid(client_port, server_port):
-    """Which local user owns the other end of this connection (Linux only)."""
+    """Which local user owns the other end of this connection (Linux only).
+    None when the connection is not listed, -1 when the list cannot be read."""
     try:
         with open("/proc/net/tcp") as f:
             for line in f.readlines()[1:]:
@@ -159,8 +168,19 @@ def peer_uid(client_port, server_port):
                 if p[1] == "0100007F:%04X" % client_port and p[2] == "0100007F:%04X" % server_port:
                     return int(p[7])
     except (OSError, ValueError, IndexError):
-        return -1  # cannot tell on this system
+        return -1
     return None
+
+
+def launcher(url):
+    """Write a private page that forwards the browser to `url`. The browser is started with this
+    file's path instead of the address, so the secret token never shows up in a command line that
+    other users on the computer can list. Only the owner can read the file (mode 0600)."""
+    fd, path = tempfile.mkstemp(prefix="roadsobriety-", suffix=".html")
+    with os.fdopen(fd, "w") as f:
+        f.write('<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=%s">'
+                '<title>RoadSobriety</title><a href="%s">Open RoadSobriety</a>\n' % (url, url))
+    return path
 
 
 def serve(dev):
@@ -199,6 +219,7 @@ def serve(dev):
         disable_nagle_algorithm = True  # send each small reply at once
         timeout = 60  # an idle or stalled connection is closed
         trusted = None
+        unknown = False
 
         def log_message(self, *a):
             pass
@@ -219,12 +240,16 @@ def serve(dev):
             """Only this computer's own user, using the exact address and the secret token."""
             if self.trusted is None:
                 uid = peer_uid(self.client_address[1], state["port"])
-                # refused only when the connection is known to belong to someone else
-                self.trusted = uid is None or uid == -1 or allowed(uid)
+                # a connection whose owner cannot be found is refused, not trusted
+                self.trusted = uid is not None and uid >= 0 and allowed(uid)
+                self.unknown = uid is None or uid < 0
             u = urlparse(self.path)
             q = parse_qs(u.query)
             why = None
-            if not self.trusted:
+            if not self.trusted and self.unknown:
+                why = ("The helper program could not check which user account this browser runs under, "
+                       "so it refused the connection. Reload the page; if this keeps happening, report it.")
+            elif not self.trusted:
                 why = ("The helper program did not expect a browser from this user account. If a question "
                        "appeared in the helper's window, answer it there, then reload this page.")
             elif self.headers.get("Host", "") != "127.0.0.1:%d" % state["port"]:
@@ -237,9 +262,9 @@ def serve(dev):
                     state["told"] = True
                     print("A browser tab used an old or incomplete address. Open this one instead:\n\n  "
                           + state["url"] + "\n", flush=True)
-                self.reply(403, ("<!DOCTYPE html><meta charset=utf-8><title>RoadSobriety</title>"
-                                 "<p style='font:18px sans-serif;max-width:40em;margin:3em auto'>%s</p>" % why).encode(),
-                           "text/html; charset=utf-8")
+                body = ("<!DOCTYPE html><meta charset=utf-8><title>RoadSobriety</title>"
+                        "<p style='font:18px sans-serif;max-width:40em;margin:3em auto'>%s</p>" % why)
+                self.reply(403, body.encode(), "text/html; charset=utf-8")
             return None if why else u.path, q
 
         def do_GET(self):
@@ -251,7 +276,8 @@ def serve(dev):
                     r = dev.read(num(q.get("ms", [""])[0], 500, 0, 3000))
                 self.reply(200, r) if r else self.reply(204)
             elif path:
-                self.reply(404, b"<!DOCTYPE html><title>RoadSobriety</title><p>Nothing here.</p>", "text/html; charset=utf-8")
+                self.reply(404, b"<!DOCTYPE html><title>RoadSobriety</title><p>Nothing here.</p>",
+                           "text/html; charset=utf-8")
 
         def do_POST(self):
             path, q = self.check()
@@ -271,7 +297,8 @@ def serve(dev):
                                 break
                             r = None
                 except OSError:
-                    print("The keyboard stopped answering. If you unplugged it, close this program and start it again.", flush=True)
+                    print("The keyboard stopped answering. If you unplugged it, close this program "
+                          "and start it again.", flush=True)
                     return self.reply(503)
                 self.reply(200, r or b"") if r or path == "/w" else self.reply(204)
             elif path:
@@ -292,8 +319,11 @@ def serve(dev):
           "\n\nKeep this window open while you change settings. Press Ctrl+C here when you are done.\n", flush=True)
     if "--no-browser" not in sys.argv:
         try:
+            page_file = launcher(url)
+            atexit.register(lambda: os.path.exists(page_file) and os.remove(page_file))
             os.environ.setdefault("DISPLAY", ":0")
-            subprocess.Popen(["xdg-open", url], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.Popen(["xdg-open", page_file],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         except OSError:
             pass
     try:

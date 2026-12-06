@@ -93,5 +93,33 @@ async function everything(d) {
   try { await new Board(fakeIO([11, 2, 1], 18)).xfer([0xF9, 0, 0]); fail('firmware command was sent'); } catch (e) { if (!/Firmware/.test(e.message)) fail('wrong firmware refusal'); }
   try { await new Board(fakeIO([1, 2, 3], 1)).identify(); fail('unknown model accepted'); } catch (e) { if (!/Unknown keyboard/.test(e.message)) fail('wrong unknown-model message: ' + e.message); }
 
+  // 5. The two simulated keyboards agree: the Linux helper's (used by its tests and --fake) and the one
+  // above. Every feature is run through the helper's HTTP bridge, the way the page talks to it on
+  // Linux, and must send exactly the same packets as against the simulator in this file.
+  const { spawn } = require('child_process');
+  for (const [name, fw] of cases) {
+    const m = DATA.models.find(x => x.name === name), id = m.ids[0];
+    const helper = spawn('python3', ['-I', path.join(__dirname, '..', 'roadsobriety.py'), '--fake=' + [...id, fw].join(','), '--no-browser'],
+      { stdio: ['ignore', 'pipe', 'inherit'] });
+    try {
+      const url = await new Promise((res, rej) => {
+        let out = '';
+        helper.stdout.on('data', d => { out += d; const u = out.match(/http:\/\/127\.0\.0\.1:\d+\/\?t=\S+/); if (u) res(u[0]); });
+        helper.on('exit', c => rej(Error('helper exited ' + c)));
+      });
+      const base = url.replace(/\/\?t=.*/, ''), q = url.slice(url.indexOf('?'));
+      const bridge = {
+        send: async b => { sent.push(Buffer.from(b).toString('hex')); const r = await fetch(base + '/w' + q, { method: 'POST', body: b }); if (!r.ok) throw Error('bridge ' + r.status); },
+        recv: async ms => { const r = await fetch(base + '/r' + q + '&ms=' + Math.ceil(ms)); return r.status === 200 ? new Uint8Array(await r.arrayBuffer()) : null; },
+      };
+      sent = [];
+      await everything(await new Board(bridge).identify(name));
+      const h = [sent.length, crypto.createHash('sha256').update(sent.join('\n')).digest('hex')], g = got[name + ' fw' + fw];
+      if (h[0] !== g[0] || h[1] !== g[1]) fail(`simulators disagree for ${name} fw${fw} (${g[0]} vs ${h[0]} packets)`);
+    } catch (e) { fail(`helper simulator, ${name} fw${fw}: ${e.message}`); }
+    finally { helper.kill(); }
+  }
+  console.log('simulator agreement:', cases.length, 'keyboards');
+
   console.log(fails ? fails + ' FAILED' : 'all tests passed'); process.exit(fails ? 1 : 0);
 })();

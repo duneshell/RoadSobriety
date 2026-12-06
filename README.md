@@ -94,9 +94,11 @@ while it is on, before attaching the file.
   permanently gives up administrator rights before it accepts any connection.
   It listens only on this computer (`127.0.0.1`), and answers only requests
   that carry a random secret created for that run, use the exact address, and
-  come from your own user account. If your browser runs under a different
-  account (some sandboxed browsers do), the helper asks you in its window
-  before allowing it.
+  come from your own user account; a connection whose owner it cannot
+  determine is refused. If your browser runs under a different account (some
+  sandboxed browsers do), the helper asks you in its window before allowing
+  it. It starts your browser through a private file, so the secret never
+  appears in a command line other users can see.
 - **Firmware-update commands are never sent,** and the helper refuses to
   forward them even if something else asks it to.
 - **Settings files** are checked value by value when loaded; anything
@@ -104,8 +106,7 @@ while it is on, before attaching the file.
 - If you unplug the keyboard while the helper is running, close the helper
   and start it again.
 
-To report a security problem, open an issue, or contact the maintainer
-privately if it should not be public yet.
+To report a security problem privately, see `SECURITY.md`.
 
 ## Why it should keep working
 
@@ -122,11 +123,24 @@ to download.
 
 ## Testing
 
-`node tests/run.cjs` checks the exact packets for eight keyboards against
-stored checksums, runs every model at twenty firmware versions through every
-feature, and feeds thousands of broken settings files to the loader.
-`python3 tests/test_helper.py` checks the Linux helper. Neither needs any
-installed packages. Both run automatically on every change.
+- `node tests/run.cjs` checks the exact packets for eight keyboards against
+  stored checksums, runs every model at twenty firmware versions through every
+  feature, feeds thousands of broken settings files to the loader, and checks
+  that the helper's simulated keyboard behaves like the one in the tests.
+- `node tests/ui.cjs` opens the real page in headless Chrome against the
+  helper's simulated keyboard, uses every tab the way a person would for five
+  models, and compares every packet the page sends with stored checksums.
+- `python3 tests/test_helper.py` checks the Linux helper.
+- `python3 tests/lint.py` checks line length, whitespace and syntax.
+
+None of them needs any installed packages (the page test needs Chrome or
+Chromium and Node 22). All run automatically on every change.
+
+## Releases
+
+Each release on GitHub has the page, the helper and a `SHA256SUMS` file to
+check them with `sha256sum -c SHA256SUMS`. Changes are listed in
+`CHANGELOG.md`.
 
 ## License
 

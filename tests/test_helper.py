@@ -65,5 +65,31 @@ try:
     check("still alive after all of that", req("GET", "/" + t)[0] == 200)
 finally:
     proc.kill()
+
+# Parts of the helper checked directly.
+import importlib.util, socket, stat
+spec = importlib.util.spec_from_file_location("roadsobriety", os.path.join(HERE, "..", "roadsobriety.py"))
+helper = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(helper)
+
+page = helper.launcher("http://127.0.0.1:1/?t=SECRET-TOKEN")
+try:
+    check("browser is started with a file path, not the secret", "SECRET-TOKEN" not in page)
+    check("that file is readable only by its owner", stat.S_IMODE(os.stat(page).st_mode) == 0o600)
+    check("that file forwards to the helper", "SECRET-TOKEN" in open(page).read())
+finally:
+    os.remove(page)
+
+server = socket.socket()
+server.bind(("127.0.0.1", 0))
+server.listen(1)
+client = socket.create_connection(server.getsockname())
+try:
+    sport, cport = server.getsockname()[1], client.getsockname()[1]
+    check("finds the user behind a local connection", helper.peer_uid(cport, sport) == os.getuid())
+    check("reports a connection it cannot find as unknown", helper.peer_uid(1, 2) is None)
+finally:
+    client.close()
+    server.close()
 print("%d FAILED" % len(fails) if fails else "all tests passed")
 sys.exit(1 if fails else 0)

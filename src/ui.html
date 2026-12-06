@@ -9,232 +9,751 @@ the terms of the GNU General Public License as published by the Free Software
 Foundation, either version 3 of the License, or (at your option) any later
 version. It comes with ABSOLUTELY NO WARRANTY. See the LICENSE file.
 -->
-<html lang="en"><head><meta charset="utf-8"><!--CSP--><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><!--CSP-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RoadSobriety - keyboard settings</title>
 <style>
-:root{--desk:#e9ecef;--cap:#fff;--edge:#b9c0c8;--ink:#1b2430;--mut:#5b6672;--sel:#f2a900;--err:#c4321c;
- --face:"DIN Alternate","Bahnschrift","Avenir Next","Century Gothic","URW Gothic","Roboto","Noto Sans","Cantarell","Ubuntu","Segoe UI","Helvetica Neue","DejaVu Sans",sans-serif}
-@media(prefers-color-scheme:dark){:root{--desk:#1e2329;--cap:#2d353e;--edge:#12161a;--ink:#eef1f4;--mut:#9aa5b1;--err:#ff7a66}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.5 var(--face)}
-main{max-width:880px;margin:0 auto;padding:40px 24px 64px}
-h1{font-size:44px;line-height:1;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
-.mut{color:var(--mut);font-size:14px;max-width:62ch}
-.mut+.mut{margin-top:8px}
-.card{margin:36px 0 0}
-.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
-label{display:inline-flex;gap:8px;align-items:center}
-button,input[type=file]::file-selector-button{font:inherit;color:var(--ink);background:var(--cap);border:0;border-radius:5px;padding:6px 14px 7px;
- box-shadow:0 0 0 1px var(--edge),0 3px 0 var(--edge);cursor:pointer}
-button:active{transform:translateY(2px);box-shadow:0 0 0 1px var(--edge),0 1px 0 var(--edge)}
-button.go{background:var(--ink);color:var(--desk);box-shadow:0 3px 0 var(--mut);padding:8px 20px 9px}
-button.go:active{box-shadow:0 1px 0 var(--mut)}
-button:disabled{opacity:.45;cursor:default}
-select{font:inherit;color:var(--ink);background:var(--cap);border:1px solid var(--edge);border-radius:5px;padding:5px 8px}
-input[type=range]{width:220px;max-width:100%;accent-color:var(--ink)}
-label{flex-wrap:wrap;max-width:100%}select{max-width:100%}
-input[type=checkbox]{width:17px;height:17px;accent-color:var(--ink)}
-input[type=color]{width:38px;height:30px;padding:0;border:1px solid var(--edge);border-radius:5px;background:var(--cap)}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-#tabs{gap:0 26px;margin:0 0 6px}
-#tabs button{background:none;box-shadow:none;border-radius:0;padding:2px 0 6px;font-size:20px;color:var(--mut);border-bottom:4px solid transparent}
-#tabs button:active{transform:none}
-#tabs button.on{color:var(--ink);border-color:var(--sel)}
-#kb{margin:18px 0 8px;padding:2px 2px 6px}
-#kbin{position:relative}
-.k{position:absolute;border-radius:5px;background:var(--cap);box-shadow:0 0 0 1px var(--edge),0 3px 0 var(--edge);font-size:12px;line-height:1.15;padding:4px 5px;overflow:hidden;cursor:pointer;user-select:none}
-.k.s{background:var(--sel);color:#1b2430;box-shadow:0 0 0 1px #a87500,0 3px 0 #a87500}
-.k small{display:block;font-size:10px;opacity:.7;white-space:nowrap}
-.k i{position:absolute;left:0;right:0;bottom:0;background:var(--sel);opacity:.8}
-#msg{display:none;margin:10px 0 0;padding-left:14px;border-left:4px solid var(--ink)}
-#msg.ok{display:block}#msg.err{display:block;border-color:var(--err);color:var(--err)}
-#status{color:var(--mut)}
-[data-tab]{margin-top:10px}
-[hidden]{display:none!important}
-@media(max-width:700px){h1{font-size:34px}main{padding:24px 12px 48px}#tabs{gap:0 18px}#tabs button{font-size:17px}.card{margin-top:26px}
- label:has(input[type=range]){width:100%}label:has(input[type=range]) input{flex:1 1 140px;width:auto}}
+:root {
+  --desk: #e9ecef; --cap: #fff; --edge: #b9c0c8; --ink: #1b2430; --mut: #5b6672; --sel: #f2a900; --err: #c4321c;
+  --face: "DIN Alternate", "Bahnschrift", "Avenir Next", "Century Gothic", "URW Gothic", "Roboto", "Noto Sans",
+    "Cantarell", "Ubuntu", "Segoe UI", "Helvetica Neue", "DejaVu Sans", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --desk: #1e2329; --cap: #2d353e; --edge: #12161a; --ink: #eef1f4; --mut: #9aa5b1; --err: #ff7a66; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 16px/1.5 var(--face); }
+main { max-width: 880px; margin: 0 auto; padding: 40px 24px 64px; }
+h1 { font-size: 44px; line-height: 1; letter-spacing: -.01em; margin: 0 0 6px; font-weight: 700; }
+.mut { color: var(--mut); font-size: 14px; max-width: 62ch; }
+.mut + .mut { margin-top: 8px; }
+.card { margin: 36px 0 0; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 14px 0; }
+label { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: 100%; }
+button, input[type=file]::file-selector-button {
+  font: inherit; color: var(--ink); background: var(--cap); border: 0; border-radius: 5px; padding: 6px 14px 7px;
+  box-shadow: 0 0 0 1px var(--edge), 0 3px 0 var(--edge); cursor: pointer;
+}
+button:active { transform: translateY(2px); box-shadow: 0 0 0 1px var(--edge), 0 1px 0 var(--edge); }
+button.go { background: var(--ink); color: var(--desk); box-shadow: 0 3px 0 var(--mut); padding: 8px 20px 9px; }
+button.go:active { box-shadow: 0 1px 0 var(--mut); }
+button:disabled { opacity: .45; cursor: default; }
+select {
+  font: inherit; color: var(--ink); background: var(--cap); border: 1px solid var(--edge); border-radius: 5px;
+  padding: 5px 8px; max-width: 100%;
+}
+input[type=range] { width: 220px; max-width: 100%; accent-color: var(--ink); }
+input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--ink); }
+input[type=color] {
+  width: 38px; height: 30px; padding: 0; border: 1px solid var(--edge); border-radius: 5px; background: var(--cap);
+}
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+#tabs { gap: 0 26px; margin: 0 0 6px; }
+#tabs button {
+  background: none; box-shadow: none; border-radius: 0; padding: 2px 0 6px; font-size: 20px; color: var(--mut);
+  border-bottom: 4px solid transparent;
+}
+#tabs button:active { transform: none; }
+#tabs button.on { color: var(--ink); border-color: var(--sel); }
+#kb { margin: 18px 0 8px; padding: 2px 2px 6px; }
+#kbin { position: relative; }
+.k {
+  position: absolute; border-radius: 5px; background: var(--cap);
+  box-shadow: 0 0 0 1px var(--edge), 0 3px 0 var(--edge);
+  font-size: 12px; line-height: 1.15; padding: 4px 5px; overflow: hidden; cursor: pointer; user-select: none;
+}
+.k.s { background: var(--sel); color: #1b2430; box-shadow: 0 0 0 1px #a87500, 0 3px 0 #a87500; }
+.k small { display: block; font-size: 10px; opacity: .7; white-space: nowrap; }
+.k i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--sel); opacity: .8; }
+#msg { display: none; margin: 10px 0 0; padding-left: 14px; border-left: 4px solid var(--ink); }
+#msg.ok { display: block; }
+#msg.err { display: block; border-color: var(--err); color: var(--err); }
+#status { color: var(--mut); }
+[data-tab] { margin-top: 10px; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) {
+  h1 { font-size: 34px; }
+  main { padding: 24px 12px 48px; }
+  #tabs { gap: 0 18px; }
+  #tabs button { font-size: 17px; }
+  .card { margin-top: 26px; }
+  label:has(input[type=range]) { width: 100%; }
+  label:has(input[type=range]) input { flex: 1 1 140px; width: auto; }
+}
 </style></head><body><main>
 <h1>RoadSobriety</h1>
 <div class="mut">Settings for magnetic-switch keyboards. Works offline, and nothing leaves this computer.</div>
+
 <div class="card">
- <div class="row"><button class="go" id="connect">Connect keyboard</button><span id="status">Not connected.</span>
- <select id="variant" hidden></select></div>
- <div id="help" class="mut"></div>
- <div id="msg"></div>
+  <div class="row">
+    <button class="go" id="connect">Connect keyboard</button><span id="status">Not connected.</span>
+    <select id="variant" hidden></select>
+  </div>
+  <div id="help" class="mut"></div>
+  <div id="msg"></div>
 </div>
+
 <div id="app" hidden>
 <div class="card">
- <div class="row tabs" id="tabs"></div>
- <div class="row"><span class="mut">Click keys to select them.</span><button id="all">Select all</button><button id="none">Select none</button></div>
- <div id="kb"><div id="kbin"></div></div>
+  <div class="row tabs" id="tabs"></div>
+  <div class="row">
+    <span class="mut">Click keys to select them.</span><button id="all">Select all</button>
+    <button id="none">Select none</button>
+  </div>
+  <div id="kb"><div id="kbin"></div></div>
 </div>
+
 <div class="card" data-tab="Keys">
- <div class="row"><label>Actuation point <input type="range" id="ap"><b id="apv"></b> mm</label></div>
- <div class="row"><label>Rapid trigger: press <input type="range" id="down"><b id="downv"></b> mm</label>
- <label>release <input type="range" id="up"><b id="upv"></b> mm</label></div>
- <div class="row"><label><input type="checkbox" id="rapid"> Rapid trigger on</label><label><input type="checkbox" id="turbo"> Turbo mode on</label></div>
- <div class="mut">Sliders change the selected keys; with none selected they show what most keys are set to. The page keeps your settings each time you press Send. Keys you have changed show their actuation point. Rapid trigger values of 0 leave it off for that key.</div>
- <div class="row" id="slotRow"><label>Keyboard profile slot <select id="slot"></select></label><label>Slots in use <select id="slots"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><span class="mut">Each slot holds its own key settings. Lowering the number deletes the highest slots.</span></div>
- <div id="adv">
- <div class="row"><label><input type="checkbox" id="rdtOn"> Dual trigger for paired keys</label><button id="rdtPair">Pair the 2 selected keys</button><button id="rdtUnpair">Remove all pairs</button><span class="mut">Pairs: <span id="rdtPairs"></span></span></div>
- <div class="mut">Pairs need rapid trigger on. On older models only one pair type works at a time, and pairs are stored together with the key remapping.</div>
- <div class="row"><label><input type="checkbox" id="lw"> Last key wins for paired keys</label><button id="pair">Pair the 2 selected keys</button><button id="unpair">Remove all pairs</button><span class="mut">Pairs: <span id="pairs"></span></span></div>
- <div class="row" id="matchRow"><label>Rapid trigger tuning <select id="match"><option value="255">Off</option><option value="0">Standard</option><option value="1">Competitive</option><option value="2">Hardcore</option></select></label></div>
- </div>
- <div class="row"><button class="go" id="sendKeys">Send to keyboard</button><button id="defaults">Reset these to defaults</button><button id="read">Read current settings from keyboard</button></div>
+  <div class="row"><label>Actuation point <input type="range" id="ap"><b id="apv"></b> mm</label></div>
+  <div class="row">
+    <label>Rapid trigger: press <input type="range" id="down"><b id="downv"></b> mm</label>
+    <label>release <input type="range" id="up"><b id="upv"></b> mm</label>
+  </div>
+  <div class="row">
+    <label><input type="checkbox" id="rapid"> Rapid trigger on</label>
+    <label><input type="checkbox" id="turbo"> Turbo mode on</label>
+  </div>
+  <div class="mut">Sliders change the selected keys; with none selected they show what most keys are set to.
+    The page keeps your settings each time you press Send. Keys you have changed show their actuation point.
+    Rapid trigger values of 0 leave it off for that key.</div>
+  <div class="row" id="slotRow">
+    <label>Keyboard profile slot <select id="slot"></select></label>
+    <label>Slots in use <select id="slots">
+      <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+    </select></label>
+    <span class="mut">Each slot holds its own key settings. Lowering the number deletes the highest slots.</span>
+  </div>
+  <div id="adv">
+    <div class="row">
+      <label><input type="checkbox" id="rdtOn"> Dual trigger for paired keys</label>
+      <button id="rdtPair">Pair the 2 selected keys</button><button id="rdtUnpair">Remove all pairs</button>
+      <span class="mut">Pairs: <span id="rdtPairs"></span></span>
+    </div>
+    <div class="mut">Pairs need rapid trigger on. On older models only one pair type works at a time,
+      and pairs are stored together with the key remapping.</div>
+    <div class="row">
+      <label><input type="checkbox" id="lw"> Last key wins for paired keys</label>
+      <button id="pair">Pair the 2 selected keys</button><button id="unpair">Remove all pairs</button>
+      <span class="mut">Pairs: <span id="pairs"></span></span>
+    </div>
+    <div class="row" id="matchRow">
+      <label>Rapid trigger tuning <select id="match">
+        <option value="255">Off</option><option value="0">Standard</option>
+        <option value="1">Competitive</option><option value="2">Hardcore</option>
+      </select></label>
+    </div>
+  </div>
+  <div class="row">
+    <button class="go" id="sendKeys">Send to keyboard</button><button id="defaults">Reset these to defaults</button>
+    <button id="read">Read current settings from keyboard</button>
+  </div>
 </div>
+
 <div class="card" data-tab="Lighting">
- <div class="row"><label>Effect <select id="mode"></select></label><label>Color <select id="color"></select></label></div>
- <div class="row"><label>Brightness <input type="range" id="bright" min="0" max="9" step="1"></label><label>Speed <input type="range" id="speed" min="0" max="9" step="1"></label></div>
- <div class="row" id="customRow"><label>Key color <input type="color" id="pick" value="#ff4400"></label><button id="paint">Color selected keys</button><button id="unpaint">Turn selected keys off</button><span class="mut">Turbo colors only show while turbo mode is on.</span></div>
- <div class="row" id="stripRow"><b>Light strip</b><label>Effect <select id="smode"><option value="0">Off</option><option value="1">Marquee</option><option value="2">Neon</option><option value="3">Solid</option><option value="4">Breathing</option></select></label>
- <label>Color <select id="scolor"><option value="0">red</option><option value="1">green</option><option value="2">blue</option><option value="3">yellow</option><option value="4">purple</option><option value="5">cyan</option><option value="6">white</option></select></label>
- <label>Brightness <input type="range" id="sbright" min="0" max="9" step="1"></label><label>Speed <input type="range" id="sspeed" min="0" max="9" step="1"></label></div>
- <div class="row"><button class="go" id="sendLed">Send to keyboard</button></div>
+  <div class="row">
+    <label>Effect <select id="mode"></select></label><label>Color <select id="color"></select></label>
+  </div>
+  <div class="row">
+    <label>Brightness <input type="range" id="bright" min="0" max="9" step="1"></label>
+    <label>Speed <input type="range" id="speed" min="0" max="9" step="1"></label>
+  </div>
+  <div class="row" id="customRow">
+    <label>Key color <input type="color" id="pick" value="#ff4400"></label>
+    <button id="paint">Color selected keys</button><button id="unpaint">Turn selected keys off</button>
+    <span class="mut">Turbo colors only show while turbo mode is on.</span>
+  </div>
+  <div class="row" id="stripRow">
+    <b>Light strip</b>
+    <label>Effect <select id="smode">
+      <option value="0">Off</option><option value="1">Marquee</option><option value="2">Neon</option>
+      <option value="3">Solid</option><option value="4">Breathing</option>
+    </select></label>
+    <label>Color <select id="scolor">
+      <option value="0">red</option><option value="1">green</option><option value="2">blue</option>
+      <option value="3">yellow</option><option value="4">purple</option><option value="5">cyan</option>
+      <option value="6">white</option>
+    </select></label>
+    <label>Brightness <input type="range" id="sbright" min="0" max="9" step="1"></label>
+    <label>Speed <input type="range" id="sspeed" min="0" max="9" step="1"></label>
+  </div>
+  <div class="row"><button class="go" id="sendLed">Send to keyboard</button></div>
 </div>
+
 <div class="card" data-tab="Remap">
- <div class="row"><label>Layer <select id="layer"><option value="0">Normal</option><option value="1">Fn held</option><option value="2">Fn2 held</option></select></label>
- <label>Selected keys act as <select id="target"></select></label><button id="resetMap">Undo all remaps</button></div>
- <div class="row" id="knobRow"></div>
- <div class="mut">Remapped keys show their new function in small text.</div>
- <div class="row"><button class="go" id="sendMap">Send to keyboard</button></div>
+  <div class="row">
+    <label>Layer <select id="layer">
+      <option value="0">Normal</option><option value="1">Fn held</option><option value="2">Fn2 held</option>
+    </select></label>
+    <label>Selected keys act as <select id="target"></select></label><button id="resetMap">Undo all remaps</button>
+  </div>
+  <div class="row" id="knobRow"></div>
+  <div class="mut">Remapped keys show their new function in small text.</div>
+  <div class="row"><button class="go" id="sendMap">Send to keyboard</button></div>
 </div>
+
 <div class="card" data-tab="Live view">
- <div class="row"><button id="live">Start live view</button><span class="mut">Shows how far each key is pressed.</span></div>
+  <div class="row">
+    <button id="live">Start live view</button><span class="mut">Shows how far each key is pressed.</span>
+  </div>
 </div>
+
 <div class="card">
- <div class="row"><b>Profile</b><button id="save">Save settings to a file</button><label>Load settings from a file <input type="file" id="load" accept=".json"></label></div>
- <div class="mut">The keyboard cannot report its current settings, so this page keeps them. Save a file as a backup.</div>
+  <div class="row">
+    <b>Profile</b><button id="save">Save settings to a file</button>
+    <label>Load settings from a file <input type="file" id="load" accept=".json"></label>
+  </div>
+  <div class="mut">The keyboard cannot report its current settings, so this page keeps them.
+    Save a file as a backup.</div>
 </div>
 </div>
-<div class="mut">If a setting goes wrong: on most models, holding Fn2 (the Menu key) + Esc for 5 seconds restores the keyboard's factory settings. The backlight blinks red when it is done.</div>
-<div class="mut">Independent project, not affiliated with any keyboard manufacturer. Firmware updates are deliberately not supported. Free software under the GNU GPL, version 3 or later, with no warranty.</div>
+
+<div class="mut">If a setting goes wrong: on most models, holding Fn2 (the Menu key) + Esc for 5 seconds restores
+  the keyboard's factory settings. The backlight blinks red when it is done.</div>
+<div class="mut">Independent project, not affiliated with any keyboard manufacturer. Firmware updates are
+  deliberately not supported. Free software under the GNU GPL, version 3 or later, with no warranty.</div>
 </main>
 <script>
 const DATA=/*DATA*/;
 /*CORE*/
-if(top!==self)document.documentElement.remove();  // never run inside another site's frame
-const $=id=>document.getElementById(id),TOKEN=new URLSearchParams(location.search).get("t"),Q="?t="+encodeURIComponent(TOKEN),
- opts=(id,items,first)=>$(id).replaceChildren(...(first?[new Option(first,"")]:[]),...items.map(x=>Array.isArray(x)?new Option(x[1],x[0]):new Option(x)));
-let dev=null,io=null,liveP=null,P=null,sel=new Set(),tab="Keys",liveOn=false,heights=null,busy=false;
-const FILTERS=[9091,9094,9090,9092,9105,9103,9095,9104,9108,9139,9140,9141,9142].map(p=>({vendorId:0x352d,productId:p,usagePage:0xff00}))
- .concat([{vendorId:0x05ac,productId:0x024f,usagePage:0xff00},{vendorId:0x1a81,productId:0x2094,usagePage:0xff00}]);
-function say(t,ok){const m=$("msg");m.textContent=t;m.className=ok?"ok":"err"}
-function bridgeIO(){return{
- xfer:async(b,ms)=>{const r=await fetch("/x"+Q+"&ms="+ms,{method:"POST",body:b});if(r.status===200)return new Uint8Array(await r.arrayBuffer());if(r.status!==204)throw Error("fetch failed");return null},
- send:b=>fetch("/w"+Q,{method:"POST",body:b}).then(r=>{if(!r.ok)throw Error("Lost connection to the helper program")}),
- recv:async ms=>{const r=await fetch("/r"+Q+"&ms="+Math.ceil(ms));if(r.status!==200)return null;return new Uint8Array(await r.arrayBuffer())}}}
-async function hidIO(){
- const got=await navigator.hid.requestDevice({filters:FILTERS});
- const d=got.find(x=>x.collections.some(c=>c.usagePage===0xff00))||got[0];
- if(!d)throw Error("No keyboard was chosen.");
- if(!d.opened)await d.open();
- const q=[],wait=[];
- d.addEventListener("inputreport",e=>{if(e.reportId!==4)return;const b=new Uint8Array(e.data.buffer,e.data.byteOffset,e.data.byteLength);
-  const w=wait.shift();w?w(b):q.push(b)});
- return{send:b=>d.sendReport(4,b),recv:ms=>q.length?Promise.resolve(q.shift()):new Promise(res=>{
-  const f=b=>{clearTimeout(t);res(b)},t=setTimeout(()=>{wait.splice(wait.indexOf(f),1);res(null)},ms);wait.push(f)})}}
-function blank(){return{ap:{},down:{},up:{},lw:dev.lw,pairs:[],rdtOn:dev.rdt,rdtPairs:[],knob:[null,null,null,null,null,null],strip:{mode:0,color:0,bright:9,speed:5},match:dev.match,rapid:dev.rapid,turbo:dev.turbo,mode:dev.m.modes[0][0],color:0,bright:9,speed:5,paint:{},remap:[{},{},{}]}}
-function store(){try{localStorage.setItem("roadsobriety:"+dev.m.name,JSON.stringify(P))}catch(e){}}
-function val(k,i){const v=P[k][i];return v===undefined?(k==="ap"?Math.min(2,dev.apMax):0):v}
-function keys(){return dev.m.vis.flat()}
-let els={},geo="";
-function draw(){
- const box=$("kbin"),units=Math.max(...dev.m.vis.map(r=>r.reduce((a,k)=>a+k[2],0))),U=Math.max(14,Math.min(52,Math.floor(($("kb").clientWidth-4)/units))),gap=Math.max(2,Math.round(U*.12)),small=U<36;
- if(geo!==dev.m.name+U){geo=dev.m.name+U;els={};box.innerHTML="";  // build the keys once per model and size
-  dev.m.vis.forEach((row,y)=>{let x=0;for(const[i,label,kw]of row){
-   const e=document.createElement("div"),s=document.createElement("small"),b=document.createElement("i");
-   e.style.cssText=`left:${x*U}px;top:${y*U}px;width:${kw*U-gap}px;height:${U-gap-2}px`+(small?`;font-size:${Math.max(7,Math.round(U*.3))}px;padding:${U<24?1:2}px ${U<24?1:3}px`:"");
-   e.append(label,s,b);s.hidden=small;e.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);draw();sync()};box.appendChild(e);els[i]={e,s,b,label};x+=kw}});
-  box.style.width=units*U+"px";box.style.height=dev.m.vis.length*U+"px"}
- const L=+$("layer").value;
- for(const i in els){const{e,s,b,label}=els[i];let sub="",bg="",fg="";  // then only update what changed
-  if(tab==="Keys"&&(P.ap[i]!==undefined||val("down",i)||val("up",i)))sub=val("ap",i).toFixed(2)+(val("down",i)||val("up",i)?" rt":"");
-  if(tab==="Remap")sub=P.remap[L][i]||"";
-  if(tab==="Lighting"&&P.paint[i]){const h=P.paint[i];bg="#"+h;fg=(parseInt(h.slice(0,2),16)*299+parseInt(h.slice(2,4),16)*587+parseInt(h.slice(4,6),16)*114)/1000>140?"#1b2430":"#fff"}
-  e.className="k"+(sel.has(+i)?" s":"");e.style.background=bg;e.style.color=fg;e.style.fontWeight=small&&sub?"700":"";
-  if(s.textContent!==sub){s.textContent=sub;e.title=label+(sub?" "+sub:"")}
-  b.style.height=tab==="Live view"&&heights?Math.round(heights[i]*100)+"%":"0"}}
-function sync(){
- const nm=i=>(keys().find(k=>k[0]===i)||[0,"?"])[1];
- const f=[...sel][0];
- for(const k of["ap","down","up"]){const e=$(k);e.min=k==="ap"?.2:0;e.max=k==="ap"?dev.apMax:dev.rtMax;e.step=dev.step;
-  let v=f!==undefined?val(k,f):0;
-  if(f===undefined){const n={};let top=0;for(const[i]of keys()){const x=val(k,i);if((n[x]=(n[x]||0)+1)>top){top=n[x];v=x}}}
-  e.value=v;$(k+"v").textContent=(+e.value).toFixed(2)}
- P.mode=mode()[0];$("rapid").checked=!!P.rapid;$("turbo").checked=!!P.turbo;$("mode").value=P.mode;$("color").value=P.color;$("bright").value=P.bright;$("speed").value=P.speed;
- const md=mode();$("customRow").hidden=!md[2];$("color").parentNode.hidden=!!md[2]||!(md[3]||md[4]);$("color").options[0].disabled=!md[4];
- $("adv").hidden=!dev.canLw;$("slotRow").hidden=!dev.canSlots;$("knobRow").hidden=!dev.canKnob;$("stripRow").hidden=!dev.canStrip;$("rdtOn").checked=!!P.rdtOn;
- $("rdtPairs").textContent=P.rdtPairs.length?P.rdtPairs.map(p=>nm(p[0])+" > "+nm(p[1])).join(",  "):"none";
- for(const k of["mode","color","bright","speed"])$("s"+k).value=P.strip[k];P.knob.forEach((v,i)=>$("knob"+i).value=v||"");$("read").hidden=!dev.canPull;$("matchRow").hidden=!dev.canMatch;$("lw").checked=!!P.lw;$("match").value=P.match;
-$("pairs").textContent=P.pairs.length?P.pairs.map(p=>nm(p[0])+" + "+nm(p[1])).join(",  "):"none";
- document.querySelectorAll("[data-tab]").forEach(c=>c.hidden=c.dataset.tab!==tab);
- document.querySelectorAll("#tabs button").forEach(b=>b.className=b.textContent===tab?"on":"")}
-function mode(){return dev.m.modes.find(m=>m[0]===P.mode)||dev.m.modes[0]}
-function fill(){
- $("tabs").innerHTML="";for(const t of["Keys","Lighting","Remap","Live view"]){const b=document.createElement("button");b.textContent=t;b.onclick=()=>{tab=t;if(t!=="Live view")liveOn=false;draw();sync()};$("tabs").appendChild(b)}
- opts("mode",dev.m.modes.map(m=>m[0]));opts("color",COLORS.map((c,i)=>[i,c]));
- const names=Object.keys(DATA.targets),b=document.createElement("b");b.textContent="Knob";
- opts("target",names,"(default)");$("knobRow").replaceChildren(b);
- ["Turn right","Turn left","Press","Release","Press and turn right","Press and turn left"].forEach((n,i)=>{
-  const l=document.createElement("label"),s=document.createElement("select");s.id="knob"+i;l.append(n+" ",s);$("knobRow").append(l);
-  opts(s.id,names,"(default)");s.onchange=e=>P.knob[i]=e.target.value||null})}
-async function run(what,fn){if(busy)return;busy=true;liveOn=false;try{await liveP;await fn();store();say(what.endsWith(".")?what:what+" sent to the keyboard.",true)}catch(e){say(/fetch|NetworkError|NotAllowed|disconnected|write the report/i.test(e.message)?"Lost the connection to the keyboard. "+(TOKEN?"If you unplugged it, close the helper program and start it again.":"Check the cable, then press Connect keyboard again."):e.message,false)}busy=false}
+if (top !== self) document.documentElement.remove();  // never run inside another site's frame
+
+// ---- Setup -------------------------------------------------------------------------------------
+
+const $ = id => document.getElementById(id);
+// On Linux the helper program serves the page with a secret token; with no token the page uses WebHID.
+const TOKEN = new URLSearchParams(location.search).get("t");
+const TOKEN_QUERY = "?t=" + encodeURIComponent(TOKEN);
+const USB_FILTERS = [9091, 9094, 9090, 9092, 9105, 9103, 9095, 9104, 9108, 9139, 9140, 9141, 9142]
+  .map(productId => ({vendorId: 0x352d, productId, usagePage: 0xff00}))
+  .concat([
+    {vendorId: 0x05ac, productId: 0x024f, usagePage: 0xff00},
+    {vendorId: 0x1a81, productId: 0x2094, usagePage: 0xff00},
+  ]);
+const TABS = ["Keys", "Lighting", "Remap", "Live view"];
+const KNOB_ACTIONS = ["Turn right", "Turn left", "Press", "Release", "Press and turn right", "Press and turn left"];
+
+let board = null;         // the connected keyboard (a Board from the protocol core)
+let transport = null;     // how bytes reach it: WebHID, or the Linux helper
+let liveTask = null;      // the running live view loop, if any
+let liveOn = false;
+let travel = null;        // last live view reading: 126 values 0..1
+let profile = null;       // everything the user has set; kept in the browser and in settings files
+let selected = new Set(); // key indexes the user has clicked
+let tab = "Keys";
+let busy = false;         // a keyboard exchange is running; buttons wait
+let slotCount = 1;
+
+// Fill a <select> with items: plain values, or [value, label] pairs, after an optional empty first entry.
+function setOptions(id, items, first) {
+  const options = items.map(x => Array.isArray(x) ? new Option(x[1], x[0]) : new Option(x));
+  $(id).replaceChildren(...(first ? [new Option(first, "")] : []), ...options);
+}
+
+function say(text, ok) {
+  const box = $("msg");
+  box.textContent = text;
+  box.className = ok ? "ok" : "err";
+}
+
+// ---- Transports --------------------------------------------------------------------------------
+
+// Linux helper: each request is one HTTP call to the helper, which owns the keyboard.
+function helperTransport() {
+  return {
+    async xfer(bytes, ms) {
+      const r = await fetch("/x" + TOKEN_QUERY + "&ms=" + ms, {method: "POST", body: bytes});
+      if (r.status === 200) return new Uint8Array(await r.arrayBuffer());
+      if (r.status !== 204) throw Error("fetch failed");
+      return null;
+    },
+    send: bytes => fetch("/w" + TOKEN_QUERY, {method: "POST", body: bytes}).then(r => {
+      if (!r.ok) throw Error("Lost connection to the helper program");
+    }),
+    async recv(ms) {
+      const r = await fetch("/r" + TOKEN_QUERY + "&ms=" + Math.ceil(ms));
+      if (r.status !== 200) return null;
+      return new Uint8Array(await r.arrayBuffer());
+    },
+  };
+}
+
+// WebHID (Chrome, Edge): the browser asks the user to pick the keyboard.
+async function hidTransport() {
+  const devices = await navigator.hid.requestDevice({filters: USB_FILTERS});
+  const device = devices.find(d => d.collections.some(c => c.usagePage === 0xff00)) || devices[0];
+  if (!device) throw Error("No keyboard was chosen.");
+  if (!device.opened) await device.open();
+  const queued = [], waiting = [];  // replies nobody asked for yet, and readers waiting for one
+  device.addEventListener("inputreport", e => {
+    if (e.reportId !== 4) return;
+    const bytes = new Uint8Array(e.data.buffer, e.data.byteOffset, e.data.byteLength);
+    const reader = waiting.shift();
+    if (reader) reader(bytes);
+    else queued.push(bytes);
+  });
+  return {
+    send: bytes => device.sendReport(4, bytes),
+    recv: ms => queued.length ? Promise.resolve(queued.shift()) : new Promise(resolve => {
+      const reader = bytes => { clearTimeout(timer); resolve(bytes); };
+      const timer = setTimeout(() => { waiting.splice(waiting.indexOf(reader), 1); resolve(null); }, ms);
+      waiting.push(reader);
+    }),
+  };
+}
+
+// ---- Profile -----------------------------------------------------------------------------------
+
+function blankProfile() {
+  return {
+    ap: {}, down: {}, up: {},
+    lw: board.lw, pairs: [], rdtOn: board.rdt, rdtPairs: [],
+    knob: [null, null, null, null, null, null],
+    strip: {mode: 0, color: 0, bright: 9, speed: 5},
+    match: board.match, rapid: board.rapid, turbo: board.turbo,
+    mode: board.m.modes[0][0], color: 0, bright: 9, speed: 5,
+    paint: {}, remap: [{}, {}, {}],
+  };
+}
+
+function storeProfile() {
+  try { localStorage.setItem("roadsobriety:" + board.m.name, JSON.stringify(profile)); } catch (e) {}
+}
+
+// A key's value in one of the travel tables; unset keys use the keyboard's defaults.
+function keyValue(table, key) {
+  const v = profile[table][key];
+  if (v !== undefined) return v;
+  return table === "ap" ? Math.min(2, board.apMax) : 0;
+}
+
+function tableValues(table) {
+  const values = new Array(126);
+  for (let key = 0; key < 126; key++) values[key] = keyValue(table, key);
+  return values;
+}
+
+const allKeys = () => board.m.vis.flat();  // [index, label, width] for every key on the board
+const keyName = key => (allKeys().find(k => k[0] === key) || [0, "?"])[1];
+const currentMode = () => board.m.modes.find(m => m[0] === profile.mode) || board.m.modes[0];
+
+// ---- Drawing -----------------------------------------------------------------------------------
+
+let keyElements = {}, builtFor = "";
+
+function draw() {
+  const box = $("kbin");
+  const units = Math.max(...board.m.vis.map(row => row.reduce((sum, k) => sum + k[2], 0)));
+  const unit = Math.max(14, Math.min(52, Math.floor(($("kb").clientWidth - 4) / units)));
+  const gap = Math.max(2, Math.round(unit * .12)), small = unit < 36;
+
+  if (builtFor !== board.m.name + unit) {  // build the keys once per model and size
+    builtFor = board.m.name + unit;
+    keyElements = {};
+    box.innerHTML = "";
+    board.m.vis.forEach((row, y) => {
+      let x = 0;
+      for (const [key, label, width] of row) {
+        const el = document.createElement("div");
+        const sub = document.createElement("small"), bar = document.createElement("i");
+        const pad = unit < 24 ? "1px 1px" : "2px 3px";
+        const font = Math.max(7, Math.round(unit * .3));
+        el.style.cssText = `left:${x * unit}px;top:${y * unit}px;width:${width * unit - gap}px;`
+          + `height:${unit - gap - 2}px` + (small ? `;font-size:${font}px;padding:${pad}` : "");
+        el.append(label, sub, bar);
+        sub.hidden = small;
+        el.onclick = () => {
+          if (selected.has(key)) selected.delete(key);
+          else selected.add(key);
+          draw();
+          sync();
+        };
+        box.appendChild(el);
+        keyElements[key] = {el, sub, bar, label};
+        x += width;
+      }
+    });
+    box.style.width = units * unit + "px";
+    box.style.height = board.m.vis.length * unit + "px";
+  }
+
+  const layer = +$("layer").value;
+  for (const key in keyElements) {  // then only update what changed
+    const {el, sub, bar, label} = keyElements[key];
+    let text = "", background = "", color = "";
+    if (tab === "Keys" && (profile.ap[key] !== undefined || keyValue("down", key) || keyValue("up", key))) {
+      text = keyValue("ap", key).toFixed(2) + (keyValue("down", key) || keyValue("up", key) ? " rt" : "");
+    }
+    if (tab === "Remap") text = profile.remap[layer][key] || "";
+    if (tab === "Lighting" && profile.paint[key]) {
+      const hex = profile.paint[key];
+      const r = parseInt(hex.slice(0, 2), 16), g = parseInt(hex.slice(2, 4), 16), b = parseInt(hex.slice(4, 6), 16);
+      background = "#" + hex;
+      color = (r * 299 + g * 587 + b * 114) / 1000 > 140 ? "#1b2430" : "#fff";  // readable text on the key color
+    }
+    el.className = "k" + (selected.has(+key) ? " s" : "");
+    el.style.background = background;
+    el.style.color = color;
+    el.style.fontWeight = small && text ? "700" : "";
+    if (sub.textContent !== text) {
+      sub.textContent = text;
+      el.title = label + (text ? " " + text : "");
+    }
+    bar.style.height = tab === "Live view" && travel ? Math.round(travel[key] * 100) + "%" : "0";
+  }
+}
+
+// Bring every control in line with the profile and with what this keyboard supports.
+function sync() {
+  const first = [...selected][0];
+  for (const table of ["ap", "down", "up"]) {
+    const slider = $(table);
+    slider.min = table === "ap" ? .2 : 0;
+    slider.max = table === "ap" ? board.apMax : board.rtMax;
+    slider.step = board.step;
+    let value = first !== undefined ? keyValue(table, first) : 0;
+    if (first === undefined) {  // nothing selected: show what most keys are set to
+      const count = {};
+      let most = 0;
+      for (const [key] of allKeys()) {
+        const v = keyValue(table, key);
+        if ((count[v] = (count[v] || 0) + 1) > most) { most = count[v]; value = v; }
+      }
+    }
+    slider.value = value;
+    $(table + "v").textContent = (+slider.value).toFixed(2);
+  }
+
+  profile.mode = currentMode()[0];
+  $("rapid").checked = !!profile.rapid;
+  $("turbo").checked = !!profile.turbo;
+  $("mode").value = profile.mode;
+  $("color").value = profile.color;
+  $("bright").value = profile.bright;
+  $("speed").value = profile.speed;
+
+  // mode: [name, id, per-key kind or 0, has a color choice, allows rainbow]
+  const mode = currentMode();
+  $("customRow").hidden = !mode[2];
+  $("color").parentNode.hidden = !!mode[2] || !(mode[3] || mode[4]);
+  $("color").options[0].disabled = !mode[4];
+
+  $("adv").hidden = !board.canLw;
+  $("slotRow").hidden = !board.canSlots;
+  $("knobRow").hidden = !board.canKnob;
+  $("stripRow").hidden = !board.canStrip;
+  $("read").hidden = !board.canPull;
+  $("matchRow").hidden = !board.canMatch;
+
+  $("rdtOn").checked = !!profile.rdtOn;
+  $("lw").checked = !!profile.lw;
+  $("match").value = profile.match;
+  $("rdtPairs").textContent = profile.rdtPairs.length
+    ? profile.rdtPairs.map(p => keyName(p[0]) + " > " + keyName(p[1])).join(",  ") : "none";
+  $("pairs").textContent = profile.pairs.length
+    ? profile.pairs.map(p => keyName(p[0]) + " + " + keyName(p[1])).join(",  ") : "none";
+  for (const k of ["mode", "color", "bright", "speed"]) $("s" + k).value = profile.strip[k];
+  profile.knob.forEach((v, i) => $("knob" + i).value = v || "");
+
+  document.querySelectorAll("[data-tab]").forEach(card => card.hidden = card.dataset.tab !== tab);
+  document.querySelectorAll("#tabs button").forEach(b => b.className = b.textContent === tab ? "on" : "");
+}
+
+// Controls that depend on the model: tabs, effects, colors, remap targets, knob actions.
+function buildControls() {
+  $("tabs").innerHTML = "";
+  for (const name of TABS) {
+    const button = document.createElement("button");
+    button.textContent = name;
+    button.onclick = () => {
+      tab = name;
+      if (name !== "Live view") liveOn = false;
+      draw();
+      sync();
+    };
+    $("tabs").appendChild(button);
+  }
+  setOptions("mode", board.m.modes.map(m => m[0]));
+  setOptions("color", COLORS.map((c, i) => [i, c]));
+
+  const targets = Object.keys(DATA.targets), title = document.createElement("b");
+  title.textContent = "Knob";
+  setOptions("target", targets, "(default)");
+  $("knobRow").replaceChildren(title);
+  KNOB_ACTIONS.forEach((name, i) => {
+    const label = document.createElement("label"), select = document.createElement("select");
+    select.id = "knob" + i;
+    label.append(name + " ", select);
+    $("knobRow").append(label);
+    setOptions(select.id, targets, "(default)");
+    select.onchange = e => profile.knob[i] = e.target.value || null;
+  });
+}
+
+// ---- Talking to the keyboard -------------------------------------------------------------------
+
+// Run one keyboard exchange at a time, then keep the profile and report the result.
+async function run(what, exchange) {
+  if (busy) return;
+  busy = true;
+  liveOn = false;
+  try {
+    await liveTask;
+    await exchange();
+    storeProfile();
+    say(what.endsWith(".") ? what : what + " sent to the keyboard.", true);
+  } catch (e) {
+    const lost = /fetch|NetworkError|NotAllowed|disconnected|write the report/i.test(e.message);
+    say(lost ? "Lost the connection to the keyboard. " + (TOKEN
+      ? "If you unplugged it, close the helper program and start it again."
+      : "Check the cable, then press Connect keyboard again.") : e.message, false);
+  }
+  busy = false;
+}
+
 // Pairs go out when they exist, existed before, or (older models) with every remap send.
-async function sendPairs(force){const want=!!((P.lw&&P.pairs.length)||(P.rdtOn&&P.rdtPairs.length));
- if(!dev.canLw||!(dev.mode==="new"||force||want||P.pairsSent))return false;
- await dev.pairs(P.pairs,P.rdtPairs,P.lw,P.rdtOn,P.remap,P.rapid);P.pairsSent=want;return true}
-const addPair=k=>()=>{const s=[...sel];if(s.length!==2)return say("Select exactly 2 keys to pair.",false);if(P[k].length>=5)return say("The keyboard allows at most 5 pairs.",false);P[k].push(s);sync()};
-function table(k){const a=new Array(126);for(let i=0;i<126;i++)a[i]=val(k,i);return a}
-let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>dev&&draw(),80)});
-$("connect").onclick=async()=>{if(busy)return;busy=true;liveOn=false;try{await liveP;
-  io=io||(TOKEN?bridgeIO():await hidIO());dev=await new Board(io).identify($("variant").value||undefined);
-  const v=$("variant");v.hidden=dev.choices.length<2;if(!v.options.length)opts("variant",dev.choices);v.value=dev.m.name;
-  $("status").textContent=`Connected: ${dev.m.name}, firmware ${dev.fw} (the vendor updater calls it ${dev.id[8].toString(16)}.${dev.id[7].toString(16).padStart(2,"0")})`;
-  P=blank();try{P=cleanProfile(JSON.parse(localStorage.getItem("roadsobriety:"+dev.m.name)||"{}"),P)}catch(e){}
-  Object.assign(P,{rapid:dev.rapid,turbo:dev.turbo,lw:dev.lw,rdtOn:dev.rdt},dev.mode==="new"?{match:dev.match}:{});
-  sel=new Set();fill();if(dev.canSlots)slotUI(await dev.slotCount());if(dev.canPull)await pull();$("app").hidden=false;draw();sync();say("Keyboard found.",true)
- }catch(e){io=null;dev=null;$("app").hidden=true;$("status").textContent="Not connected.";say(e.name==="NotFoundError"||/No keyboard was chosen/.test(e.message)?"No keyboard was chosen. Press Connect keyboard and pick it from the list.":e.message,false)}busy=false};
-$("variant").onchange=()=>$("connect").onclick();
-$("all").onclick=()=>{sel=new Set(keys().map(k=>k[0]));draw();sync()};$("none").onclick=()=>{sel.clear();draw()};
-for(const k of["ap","down","up"])$(k).oninput=e=>{if(!sel.size)say("Click some keys first, or press Select all.",false);for(const i of sel)P[k][i]=+e.target.value;$(k+"v").textContent=(+e.target.value).toFixed(2);draw()};
-$("rapid").onchange=e=>P.rapid=+e.target.checked;$("turbo").onchange=e=>P.turbo=+e.target.checked;
-$("mode").onchange=e=>{P.mode=e.target.value;sync()};$("color").onchange=e=>P.color=+e.target.value;
-$("bright").oninput=e=>P.bright=+e.target.value;$("speed").oninput=e=>P.speed=+e.target.value;
-$("paint").onclick=()=>{for(const i of sel)P.paint[i]=$("pick").value.slice(1);draw()};
-$("unpaint").onclick=()=>{for(const i of sel)delete P.paint[i];draw()};
-$("layer").onchange=draw;
-$("target").onchange=e=>{const L=P.remap[+$("layer").value];for(const i of sel)e.target.value?L[i]=e.target.value:delete L[i];draw()};
-$("resetMap").onclick=()=>{P.remap=[{},{},{}];draw()};
-$("sendKeys").onclick=()=>run("Key settings",async()=>{await dev.table(1,table("ap"));await dev.table(4,table("down"));await dev.table(5,table("up"));
- await sendPairs();if(dev.canMatch)await dev.matchMode(P.match);await dev.common(P.turbo,P.rapid)});
-$("sendLed").onclick=()=>run("Lighting",async()=>{const md=mode();
- if(md[2])await dev.paint(P.paint,md[2]==="turbo",P.bright);else await dev.led(md[1],P.speed,P.bright,md[4]?P.color:md[3]?(P.color||1):0);
- if(dev.canStrip)await dev.strip(P.strip.mode,P.strip.bright,P.strip.speed,P.strip.color)});
-$("sendMap").onclick=()=>run("Key remapping",async()=>{if(dev.mode==="new"||!await sendPairs(true))await dev.remap(P.remap);if(dev.canKnob)await dev.knob(P.knob)});
-$("live").onclick=()=>{if(liveOn){liveOn=false;return}if(busy||!dev)return;liveOn=true;$("live").textContent="Stop live view";
- liveP=(async()=>{try{while(liveOn){heights=await dev.travel();draw()}await dev.travelStop()}catch(e){say(e.message,false)}
- liveOn=false;heights=null;$("live").textContent="Start live view";draw()})()};
-$("defaults").onclick=()=>{P.ap={};P.down={};P.up={};draw();sync()};
-$("lw").onchange=e=>P.lw=+e.target.checked;$("match").onchange=e=>P.match=+e.target.value;
-$("pair").onclick=addPair("pairs");$("rdtPair").onclick=addPair("rdtPairs");
-$("unpair").onclick=()=>{P.pairs=[];sync()};
-$("rdtOn").onchange=e=>P.rdtOn=+e.target.checked;
-$("rdtUnpair").onclick=()=>{P.rdtPairs=[];sync()};
-for(const k of["mode","color","bright","speed"])$("s"+k).oninput=e=>P.strip[k]=+e.target.value;
-$("slot").onchange=e=>run("Settings read from keyboard slot "+(+e.target.value+1)+".",async()=>{const n=+$("slots").value;await dev.useSlot(+e.target.value,n);await pull()});
-$("slots").onchange=e=>run("Slot count",async()=>{const n=+e.target.value;await dev.setSlotCount(nSlots,n);slotUI(n);await pull()});
-async function pull(){if(dev.canPull)for(const[k,t]of[["ap",1],["down",4],["up",5]]){const v=await dev.readTable(t);P[k]={};v.forEach((x,i)=>P[k][i]=x)}
- if(dev.canPull){const p=await dev.readPairs();if(p.lw)P.pairs=p.lw;if(p.rdt)P.rdtPairs=p.rdt}draw();sync()}
-let nSlots=1;function slotUI(n){nSlots=n;$("slots").value=n;opts("slot",Array.from({length:n},(_,i)=>[i,i+1]));$("slot").value=Math.min(dev.slot,n-1)}
-$("read").onclick=()=>run("Settings read from the keyboard.",pull);
-$("save").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({model:dev.m.name,...P},null,1)],{type:"application/json"}));
- a.download="roadsobriety-"+dev.m.name.replace(/ /g,"-")+".json";a.click()};
-$("load").onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>2e6)throw 0;const j=JSON.parse(await f.text());if(!j||typeof j!=="object"||Array.isArray(j))throw 0;P=cleanProfile(j,blank());store();draw();sync();say("Settings loaded"+(j.model&&j.model!==dev.m.name?" (they were saved from a "+String(j.model).slice(0,20)+", so check them)":"")+". Press a Send button to apply them.",true)}catch(x){say("That file is not a settings file.",false)}e.target.value=""};
-$("help").textContent=TOKEN?"":(navigator.hid?"Press the button, pick your keyboard in the list, then press Connect.":"This browser cannot talk to keyboards. Open this page in Chrome or Edge on a computer. On Linux you can also use the helper program (see README).");
-if(!TOKEN&&!navigator.hid)$("connect").disabled=true;
-if(navigator.hid)navigator.hid.addEventListener("disconnect",()=>{if(io&&!TOKEN){io=null;liveOn=false;say("The keyboard was unplugged. Plug it in and press Connect keyboard.",false)}});
-addEventListener("unhandledrejection",e=>{busy=false;say("Something went wrong: "+((e.reason&&e.reason.message)||e.reason)+". Reload the page and try again.",false)});
-addEventListener("error",e=>{busy=false;say("Something went wrong: "+e.message+". Reload the page and try again.",false)});
-if(TOKEN)$("connect").onclick();
+async function sendPairs(force) {
+  const want = !!((profile.lw && profile.pairs.length) || (profile.rdtOn && profile.rdtPairs.length));
+  if (!board.canLw || !(board.mode === "new" || force || want || profile.pairsSent)) return false;
+  await board.pairs(profile.pairs, profile.rdtPairs, profile.lw, profile.rdtOn, profile.remap, profile.rapid);
+  profile.pairsSent = want;
+  return true;
+}
+
+// Newer models: read key settings and pairs back from the keyboard.
+async function pull() {
+  if (board.canPull) {
+    for (const [table, kind] of [["ap", 1], ["down", 4], ["up", 5]]) {
+      const values = await board.readTable(kind);
+      profile[table] = {};
+      values.forEach((v, key) => profile[table][key] = v);
+    }
+    const pairs = await board.readPairs();
+    if (pairs.lw) profile.pairs = pairs.lw;
+    if (pairs.rdt) profile.rdtPairs = pairs.rdt;
+  }
+  draw();
+  sync();
+}
+
+function showSlots(count) {
+  slotCount = count;
+  $("slots").value = count;
+  setOptions("slot", Array.from({length: count}, (_, i) => [i, i + 1]));
+  $("slot").value = Math.min(board.slot, count - 1);
+}
+
+async function connect() {
+  if (busy) return;
+  busy = true;
+  liveOn = false;
+  try {
+    await liveTask;
+    transport = transport || (TOKEN ? helperTransport() : await hidTransport());
+    board = await new Board(transport).identify($("variant").value || undefined);
+    const variant = $("variant");  // models that share an id: let the user pick
+    variant.hidden = board.choices.length < 2;
+    if (!variant.options.length) setOptions("variant", board.choices);
+    variant.value = board.m.name;
+    const vendorFw = board.id[8].toString(16) + "." + board.id[7].toString(16).padStart(2, "0");
+    $("status").textContent =
+      `Connected: ${board.m.name}, firmware ${board.fw} (the vendor updater calls it ${vendorFw})`;
+
+    profile = blankProfile();
+    try {
+      profile = cleanProfile(JSON.parse(localStorage.getItem("roadsobriety:" + board.m.name) || "{}"), profile);
+    } catch (e) {}
+    // what the keyboard reports wins over what the browser remembered
+    Object.assign(profile, {rapid: board.rapid, turbo: board.turbo, lw: board.lw, rdtOn: board.rdt},
+      board.mode === "new" ? {match: board.match} : {});
+
+    selected = new Set();
+    buildControls();
+    if (board.canSlots) showSlots(await board.slotCount());
+    if (board.canPull) await pull();
+    $("app").hidden = false;
+    draw();
+    sync();
+    say("Keyboard found.", true);
+  } catch (e) {
+    transport = null;
+    board = null;
+    $("app").hidden = true;
+    $("status").textContent = "Not connected.";
+    const noChoice = e.name === "NotFoundError" || /No keyboard was chosen/.test(e.message);
+    say(noChoice ? "No keyboard was chosen. Press Connect keyboard and pick it from the list." : e.message, false);
+  }
+  busy = false;
+}
+
+// ---- Controls ----------------------------------------------------------------------------------
+
+let resizeTimer;
+addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => board && draw(), 80);
+});
+
+$("connect").onclick = connect;
+$("variant").onchange = connect;
+$("all").onclick = () => { selected = new Set(allKeys().map(k => k[0])); draw(); sync(); };
+$("none").onclick = () => { selected.clear(); draw(); };
+
+// Keys tab
+for (const table of ["ap", "down", "up"]) {
+  $(table).oninput = e => {
+    if (!selected.size) say("Click some keys first, or press Select all.", false);
+    for (const key of selected) profile[table][key] = +e.target.value;
+    $(table + "v").textContent = (+e.target.value).toFixed(2);
+    draw();
+  };
+}
+$("rapid").onchange = e => profile.rapid = +e.target.checked;
+$("turbo").onchange = e => profile.turbo = +e.target.checked;
+$("defaults").onclick = () => { profile.ap = {}; profile.down = {}; profile.up = {}; draw(); sync(); };
+$("lw").onchange = e => profile.lw = +e.target.checked;
+$("rdtOn").onchange = e => profile.rdtOn = +e.target.checked;
+$("match").onchange = e => profile.match = +e.target.value;
+
+const addPair = list => () => {
+  const keys = [...selected];
+  if (keys.length !== 2) return say("Select exactly 2 keys to pair.", false);
+  if (profile[list].length >= 5) return say("The keyboard allows at most 5 pairs.", false);
+  profile[list].push(keys);
+  sync();
+};
+$("pair").onclick = addPair("pairs");
+$("rdtPair").onclick = addPair("rdtPairs");
+$("unpair").onclick = () => { profile.pairs = []; sync(); };
+$("rdtUnpair").onclick = () => { profile.rdtPairs = []; sync(); };
+
+$("sendKeys").onclick = () => run("Key settings", async () => {
+  await board.table(1, tableValues("ap"));
+  await board.table(4, tableValues("down"));
+  await board.table(5, tableValues("up"));
+  await sendPairs();
+  if (board.canMatch) await board.matchMode(profile.match);
+  await board.common(profile.turbo, profile.rapid);
+});
+
+$("slot").onchange = e => run("Settings read from keyboard slot " + (+e.target.value + 1) + ".", async () => {
+  await board.useSlot(+e.target.value, +$("slots").value);
+  await pull();
+});
+$("slots").onchange = e => run("Slot count", async () => {
+  const count = +e.target.value;
+  await board.setSlotCount(slotCount, count);
+  showSlots(count);
+  await pull();
+});
+$("read").onclick = () => run("Settings read from the keyboard.", pull);
+
+// Lighting tab
+$("mode").onchange = e => { profile.mode = e.target.value; sync(); };
+$("color").onchange = e => profile.color = +e.target.value;
+$("bright").oninput = e => profile.bright = +e.target.value;
+$("speed").oninput = e => profile.speed = +e.target.value;
+$("paint").onclick = () => { for (const key of selected) profile.paint[key] = $("pick").value.slice(1); draw(); };
+$("unpaint").onclick = () => { for (const key of selected) delete profile.paint[key]; draw(); };
+for (const k of ["mode", "color", "bright", "speed"]) $("s" + k).oninput = e => profile.strip[k] = +e.target.value;
+
+$("sendLed").onclick = () => run("Lighting", async () => {
+  const mode = currentMode();
+  if (mode[2]) await board.paint(profile.paint, mode[2] === "turbo", profile.bright);
+  else {
+    const color = mode[4] ? profile.color : mode[3] ? (profile.color || 1) : 0;  // 0 means rainbow
+    await board.led(mode[1], profile.speed, profile.bright, color);
+  }
+  if (board.canStrip) {
+    const s = profile.strip;
+    await board.strip(s.mode, s.bright, s.speed, s.color);
+  }
+});
+
+// Remap tab
+$("layer").onchange = draw;
+$("target").onchange = e => {
+  const layer = profile.remap[+$("layer").value];
+  for (const key of selected) {
+    if (e.target.value) layer[key] = e.target.value;
+    else delete layer[key];
+  }
+  draw();
+};
+$("resetMap").onclick = () => { profile.remap = [{}, {}, {}]; draw(); };
+$("sendMap").onclick = () => run("Key remapping", async () => {
+  if (board.mode === "new" || !await sendPairs(true)) await board.remap(profile.remap);
+  if (board.canKnob) await board.knob(profile.knob);
+});
+
+// Live view tab
+$("live").onclick = () => {
+  if (liveOn) { liveOn = false; return; }
+  if (busy || !board) return;
+  liveOn = true;
+  $("live").textContent = "Stop live view";
+  liveTask = (async () => {
+    try {
+      while (liveOn) { travel = await board.travel(); draw(); }
+      await board.travelStop();
+    } catch (e) { say(e.message, false); }
+    liveOn = false;
+    travel = null;
+    $("live").textContent = "Start live view";
+    draw();
+  })();
+};
+
+// Settings files
+$("save").onclick = () => {
+  const file = new Blob([JSON.stringify({model: board.m.name, ...profile}, null, 1)], {type: "application/json"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "roadsobriety-" + board.m.name.replace(/ /g, "-") + ".json";
+  link.click();
+};
+$("load").onchange = async e => {
+  try {
+    const file = e.target.files[0];
+    if (!file || file.size > 2e6) throw 0;
+    const saved = JSON.parse(await file.text());
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) throw 0;
+    profile = cleanProfile(saved, blankProfile());
+    storeProfile();
+    draw();
+    sync();
+    const otherModel = saved.model && saved.model !== board.m.name
+      ? " (they were saved from a " + String(saved.model).slice(0, 20) + ", so check them)" : "";
+    say("Settings loaded" + otherModel + ". Press a Send button to apply them.", true);
+  } catch (x) {
+    say("That file is not a settings file.", false);
+  }
+  e.target.value = "";
+};
+
+// ---- Start -------------------------------------------------------------------------------------
+
+$("help").textContent = TOKEN ? "" : navigator.hid
+  ? "Press the button, pick your keyboard in the list, then press Connect."
+  : "This browser cannot talk to keyboards. Open this page in Chrome or Edge on a computer. "
+    + "On Linux you can also use the helper program (see README).";
+if (!TOKEN && !navigator.hid) $("connect").disabled = true;
+if (navigator.hid) {
+  navigator.hid.addEventListener("disconnect", () => {
+    if (transport && !TOKEN) {
+      transport = null;
+      liveOn = false;
+      say("The keyboard was unplugged. Plug it in and press Connect keyboard.", false);
+    }
+  });
+}
+addEventListener("unhandledrejection", e => {
+  busy = false;
+  const reason = (e.reason && e.reason.message) || e.reason;
+  say("Something went wrong: " + reason + ". Reload the page and try again.", false);
+});
+addEventListener("error", e => {
+  busy = false;
+  say("Something went wrong: " + e.message + ". Reload the page and try again.", false);
+});
+if (TOKEN) connect();
 </script></body></html>
